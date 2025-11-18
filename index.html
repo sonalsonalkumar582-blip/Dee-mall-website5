@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dee-Mall | Your Online Shopping Destination</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* -------------------------------------------
+           REQUIRED BASIC MOBILE & MODAL CSS (For reference)
+           NOTE: These styles should ideally be in style.css
+           ------------------------------------------- */
+        
+        /* Ensure responsive product card sizing */
+        .product-card {
+            width: 100%; 
+            max-width: 300px;
+            margin: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .product-listing {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* FIX: Header Layout for Desktop */
+        .main-header .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mobile-icon-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Hamburger Menu & Navigation */
+        .nav-and-search-wrapper {
+            display: none; 
+            flex-direction: column;
+            width: 100%;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 50; 
+        }
+        .nav-and-search-wrapper.menu-open {
+            display: flex;
+        }
+        #hamburger-menu {
+            display: block; 
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Profile Icon & Modal */
+        .profile-icon-container {
+            position: relative;
+            margin-left: 10px; 
+            cursor: pointer;
+            display: none; 
+        }
+        .profile-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #377E95;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            display: none; 
+            overflow: auto;
+            backdrop-filter: blur(2px);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10vh auto; 
+            padding: 30px;
+            width: 90%;
+            max-width: 350px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* --- SLIDER STYLES --- */
+        .hero-section {
+            position: relative;
+            overflow: hidden; 
+            height: 300px; 
+            text-align: center;
+            background-color: #b9d4db; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .offer-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.8s ease-in-out;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .offer-slide.active {
+            opacity: 1;
+        }
+
+        .offer-slide h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .offer-slide p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        /* ⭐ BOLDING LINKS: All main navigation links are bold ⭐ */
+        .main-nav a {
+            font-weight: bold;
+        }
+
+
+        /* Media Query for larger screens */
+        @media (min-width: 768px) {
+            #hamburger-menu {
+                display: none; 
+            }
+            .nav-and-search-wrapper {
+                display: flex !important;
+                flex-direction: row !important;
+                position: static !important;
+                width: auto !important;
+                box-shadow: none !important;
+                flex-grow: 1; 
+                justify-content: flex-end; 
+                padding: 0;
+            }
+            .main-nav {
+                display: flex; /* Ensures horizontal display on desktop */
+                flex-direction: row;
+                width: auto;
+                margin-right: 15px; 
+            }
+            .main-nav a, .main-nav button {
+                border-bottom: none;
+                margin-right: 15px; /* Spacing between desktop links */
+            }
+            .search-bar-container {
+                padding: 0;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        
+        <div class="header-content">
+            <div class="logo">Dee-Mall</div>
+            
+            <div class="nav-and-search-wrapper" id="nav-wrapper">
+                
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="products.html">Deals</a>
+                    
+                    <a href="my_orders.html" id="nav-my-orders" class="main-nav-link" 
+                       style="display: none;">My Orders</a>
+
+                    <a href="payment_history.html" id="nav-payment-history" class="main-nav-link" 
+                       style="display: none;">Payment History</a>
+                    
+                    <a href="account.html" id="login-link-nav">Account</a> 
+                    <a href="admin_login.html" class="admin-link">🔑 Admin</a> 
+                </nav>
+
+                <div class="search-bar-container">
+                    <input type="text" id="search-input" placeholder="Search for products...">
+                    <button id="search-button">Search</button>
+                </div>
+            </div>
+
+            <div class="mobile-icon-group">
+                <button id="cart-button" class="btn-link">🛒 Cart (<span id="cart-count">0</span>)</button>
+                
+                <div id="profile-icon-container" class="profile-icon-container">
+                    <div id="profile-initial" class="profile-icon">U</div> 
+                </div>
+
+                <button id="hamburger-menu" class="icon">&#9776;</button> 
+            </div>
+        </div>
+        
+        <div id="cart-popup" class="cart-popup-hidden">
+            <h3>Your Cart</h3>
+            <div id="cart-items-container">
+                </div>
+            <div class="cart-total-footer">
+                <span>Total:</span>
+                <span id="cart-total">₹0.00</span>
+            </div>
+            <button id="close-cart" class="btn btn-close">Close</button>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero-section" id="offer-slider">
+            
+            <div class="offer-slide active" 
+                 data-product-url="products.html?id=electronics-101" 
+                 style="background-image: url('hardware.jpeg');"> 
+                <h1>Massive Electronics Sale!</h1>
+                <p>Up to 50% OFF on all Gadgets this week.</p>
+                <a href="products.html?id=electronics-101" class="shop-now-btn">Shop Now</a>
+            </div>
+
+            <div class="offer-slide" 
+                 data-product-url="products.html?id=fashion-205" 
+                 style="background-image: url('faishion_wear.jpg');">
+                <h1>Fresh Fashion Arrivals!</h1>
+                <p>Extra 20% OFF on all Summer Wear.</p>
+                <a href="products.html?id=fashion-205" class="shop-now-btn">Shop Now</a>
+            </div>
+
+            <div class="offer-slide" 
+                 data-product-url="products.html?category=toys-decoration" 
+                 style="background-image: url('home_decor.jpg');">
+                <h1>Home & Decor Bonanza!</h1>
+                <p>Buy 2 Get 1 Free on selected Home Items.</p>
+                <a href="products.html?category=toys-decoration" class="shop-now-btn">Shop Now</a>
+            </div>
+
+            <div id="initial-hero-content" style="display:none;">
+                <h1>New Offers Every Day!</h1>
+                <p>Find great deals on electronics, fashion, and more.</p>
+                <a href="products.html" class="shop-now-btn">Shop Now</a>
+             </div>
+        
+        </section>
+        <section class="product-listing">
+            <h2>Popular Products</h2>
+            <div id="product-list">
+                </div>
+        </section>
+
+        <section class="category-listing">
+            <h2>Shop By Category</h2>
+            <div class="product-listing" id="category-cards">
+                
+                <div class="product-card category-card">
+                    <a href="products.html?category=personal-care" class="product-link">
+                        <img src="personal_care.jpeg" alt="Personal Care" class="category-img"> 
+                        <h3>Personal Care</h3>
+                    </a>
+                </div>
+
+                <div class="product-card category-card">
+                    <a href="products.html?category=beauty-care" class="product-link">
+                        <img src="beauty_care.jpeg" alt="Beauty Care" class="category-img"> 
+                        <h3>Beauty Care</h3>
+                    </a>
+                </div>
+                
+                <div class="product-card category-card">
+                    <a href="products.html?category=hardware" class="product-link">
+                        <img src="hardware.jpeg" alt="Hardware & Tools" class="category-img"> 
+                        <h3>Hardware</h3>
+                    </a>
+                </div>
+
+                <div class="product-card category-card">
+                    <a href="products.html?category=toys-decoration" class="product-link">
+                        <img src="toys_decoration.jpeg" alt="Toys & Decoration" class="category-img"> 
+                        <h3>Toys & Decoration</h3>
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+        </main>
+    
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-profile-modal" class="close-btn">&times;</span>
+            <h2>User Profile</h2>
+            <div class="profile-detail">
+                <p><strong>Name:</strong> <span id="modal-user-name"></span></p>
+                <p><strong>Email:</strong> <span id="modal-user-email"></span></p>
+                <p><strong>Role:</strong> <span id="modal-user-role"></span></p>
+            </div>
+            
+            <div id="modal-profile-links" class="profile-menu-container" style="margin: 15px 0; border-top: 1px solid #eee; padding-top: 10px;">
+                </div>
+            
+            <button id="logout-btn-modal" class="btn btn-danger">Logout</button>
+        </div>
+    </div>
+    
+    <footer class="main-footer">
+        <p>&copy; 2025 Dee-Mall. All rights reserved.</p>
+        <p><a href="admin_login.html" style="color: #ccc; text-decoration: none; margin-top: 10px; display: inline-block;">Admin Login</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Slider Logic (Copied from your previous script block)
+        const slides = document.querySelectorAll('.offer-slide');
+        let currentSlide = 0;
+        const slideInterval = 5000; // 5 seconds
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Start the slider
+        if (slides.length > 1) {
+             setInterval(nextSlide, slideInterval);
+        }
+       
+        // Ensure the initial active slide is set
+        if (slides.length > 0) {
+            slides[0].classList.add('active');
+        }
+    </script>
+</body>
+</html>

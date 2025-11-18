@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Dee-Mall</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Dee-Mall</div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="products.html">Deals</a>
+            <a href="account.html">Account</a>
+            <button id="cart-button">🛒 Cart (<span id="cart-count">0</span>)</button>
+        </nav>
+    </header>
+
+    <div class="search-bar-container">
+        <input type="text" id="search-input" placeholder="Search for products...">
+        <button id="search-button">Search</button>
+    </div>
+
+    <main class="container" style="max-width: 400px; padding-top: 50px;">
+        <h2>Login / Register</h2>
+        
+        <form id="login-form" class="login-form">
+            <div style="margin-bottom: 15px;">
+                <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email Address:</label>
+                <input type="email" id="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label for="password" style="display: block; margin-bottom: 5px; font-weight: bold;">Password:</label>
+                <input type="password" id="password" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            
+            <button type="submit" class="add-to-cart-btn" style="width: 100%; padding: 12px; margin-top: 15px;">Login</button>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                New user? 
+                <a href="register.html" style="color: #333; font-weight: bold;">Create an Account</a>
+            </p>
+        </form>
+    </main>
+    
+    <div id="cart-popup" class="cart-popup-hidden">
+        </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Dee-Mall. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

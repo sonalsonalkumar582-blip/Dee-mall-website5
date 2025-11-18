@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Product Management</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">Dee-Mall</div>
+            
+            <div class="nav-and-search-wrapper" id="nav-wrapper">
+                <nav class="main-nav">
+                    <button id="admin-logout-btn" class="btn btn-link">👋 Logout</button> 
+                    <a href="index.html">🛍️ View Shop</a>
+                    <a href="admin_dashboard.html" class="admin-link">⚙️ Dashboard</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Product Management</h2>
+
+        <button id="add-product-btn" class="btn btn-success">+ Add New Product</button>
+
+        <hr>
+        
+        <table id="product-management-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Image File</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="admin-product-list">
+                <tr><td colspan="5" style="text-align: center;">Loading products...</td></tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-product-modal" class="close-btn">&times;</span>
+            <h2 id="modal-title">Add New Product</h2>
+            
+            <form id="product-form">
+                <input type="hidden" id="product-id"> 
+                
+                <div class="form-group">
+                    <label for="product-name">Product Name:</label>
+                    <input type="text" id="product-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-price">Price (₹):</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-image">Image Filename:</label>
+                    <input type="text" id="product-image" required placeholder="e.g., shoe.jpg">
+                </div>
+
+                <button type="submit" id="save-product-btn" class="btn btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <p>&copy; 2025 Dee-Mall. All rights reserved.</p>
+        <p><a href="admin_login.html">Admin Access</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

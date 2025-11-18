@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Deals | Dee-Mall</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Dee-Mall</div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="products.html">Deals</a>
+            <a href="account.html">Account</a>
+            <button id="cart-button">🛒 Cart (<span id="cart-count">0</span>)</button>
+        </nav>
+    </header>
+
+    <div class="search-bar-container">
+        <input type="text" id="search-input" placeholder="Search for products...">
+        <button id="search-button">Search</button>
+    </div>
+
+    <main class="container">
+        <h2>All Products & Daily Deals</h2>
+        <p style="margin-bottom: 20px; color: #555;">Explore our wide range of items at unbeatable prices. Use the search bar above to filter.</p>
+        
+        <section class="product-listing">
+            <div id="product-list">
+                </div>
+        </section>
+
+        <div id="cart-popup" class="cart-popup-hidden">
+            <h3>Your Cart</h3>
+            <ul id="cart-items">
+                </ul>
+            <p>Total: $<span id="cart-total">0.00</span></p>
+            <button id="close-cart">Close</button>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Dee-Mall. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
